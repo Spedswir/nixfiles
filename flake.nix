@@ -45,6 +45,10 @@
       modules = [
         ./hosts/${host}/configuration.nix
         inputs.home-manager.nixosModules.default
+        # If an unmanaged file sits where Home Manager wants to put one, rename it
+        # to <name>.hm-backup instead of failing the whole activation.
+        { home-manager.backupFileExtension = "hm-backup"; }
+        ./modules/nixos/hm-dbus-reload.nix
         # Hosts can override this in their own configuration.nix
         { networking.hostName = nixpkgs.lib.mkDefault "${vars.username}-${host}"; }
       ] ++ extraModules;
