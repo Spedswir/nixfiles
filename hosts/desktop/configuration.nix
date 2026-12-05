@@ -69,6 +69,11 @@ in
 
   hardware.logitech.wireless.enable = true;
 
+  # QMK keyboard firmware tooling + VIA configurator, with udev rules so
+  # flashing and VIA's hidraw access work without root.
+  hardware.keyboard.qmk.enable = true;
+  services.udev.packages = [ pkgs.via ];
+
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
@@ -88,7 +93,8 @@ in
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-
+    qmk
+    via
   ];
 
   # ===== DON'T CHANGE =====
