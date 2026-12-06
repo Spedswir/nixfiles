@@ -20,6 +20,7 @@ in
     ../../modules/nixos/wallpapers-sync.nix
     ../../modules/nixos/freetube-sync.nix
     ../../modules/nixos/firewall/torrent.nix
+    ../../modules/nixos/firewall/novpn.nix
     ../../modules/nixos/disk-tools.nix
     ../../modules/nixos/l2tp-vpn.nix
     ../../modules/nixos/westate-vpn.nix
