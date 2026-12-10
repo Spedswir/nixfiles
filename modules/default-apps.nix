@@ -19,6 +19,8 @@
         { id = "ghmbeldphafepmbegfdlkpapadhbakde"; } # Proton Pass
         { id = "jplgfhpmjnbigmhklmmbgecoobifkmpa"; } # Proton VPN
         { id = "lkhiljgmbeecmljiogckofcalncmfnfo"; } # Migaku
+        # uBlock Origin Lite (MV3). Classic uBlock Origin is MV2, which current Chromium no longer runs.
+        { id = "ddkjiahejlhfcafbddmgiahcphecmpfh"; } # uBlock Origin Lite
       ];
       commandLineArgs = [
         "--disable-features=WebRtcAllowInputVolumeAdjustment"
