@@ -21,6 +21,7 @@ in
       ../../modules/gaming/game-launchers.nix
       ../../modules/gaming/mod-managers.nix
       ../../modules/hardware/logitech.nix
+      ../../modules/hardware/lock-on-battery.nix
       ../../modules/productivity/cli-gui-tools.nix
       ../../modules/productivity/remmina-westate.nix
       ../../modules/fonts.nix
