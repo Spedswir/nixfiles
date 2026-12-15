@@ -35,13 +35,17 @@ in
   # Enable these if nvidia GPU is present
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
-  hardware.nvidia.open = false; # False uses the proprietary driver.
+  # RTX 50-series (Blackwell) GPUs only work with NVIDIA's open kernel modules;
+  # the proprietary module refuses to drive them, which kills the HDMI port
+  # (it is wired to the NVIDIA GPU on this laptop).
+  hardware.nvidia.open = true;
 
   # Configuring PRIME - https://wiki.nixos.org/wiki/NVIDIA#Hybrid_graphics_with_PRIME
   hardware.nvidia.prime = {
-    # intelBusId = "";
-    # nvidiaBusId = "";
-    # amdgpuBusId = ""; # If you have an AMD iGPU
+    offload.enable = true;
+    offload.enableOffloadCmd = true; # provides `nvidia-offload <app>`
+    intelBusId = "PCI:0:2:0";  # lspci 00:02.0
+    nvidiaBusId = "PCI:1:0:0"; # lspci 01:00.0
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
