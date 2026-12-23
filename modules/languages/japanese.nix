@@ -1,6 +1,22 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
+    # CJK fonts so Japanese text renders instead of showing as boxes
+    home.packages = with pkgs; [
+        noto-fonts-cjk-sans
+        noto-fonts-cjk-serif
+    ];
+    # Let fontconfig find fonts installed through home-manager
+    fonts.fontconfig.enable = true;
+
+    # On KDE Wayland, fcitx5 only receives keys (Super+Space, typing) when KWin
+    # launches it as the virtual keyboard. Without this, fcitx5 runs but does
+    # nothing in Wayland apps. Same as System Settings > Keyboard > Virtual Keyboard > Fcitx 5.
+    home.activation.kwinFcitx5 = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kwinrc --group Wayland \
+            --key InputMethod "${config.i18n.inputMethod.package}/share/applications/fcitx5-wayland-launcher.desktop"
+    '';
+
     i18n.inputMethod = {
         enable = true;
         type = "fcitx5";
