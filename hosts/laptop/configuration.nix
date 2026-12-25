@@ -13,7 +13,7 @@ in
       ../../modules/nixos/gaming.nix
       ../../modules/nixos/bluetooth.nix
       ../../modules/nixos/de/kde.nix
-      ../../modules/nixos/aus-locale.nix
+      ../../modules/nixos/locale.nix
       ../../modules/nixos/grub.nix
       ../../modules/nixos/git-update-timers.nix
       ../../modules/nixos/printers-scanners.nix

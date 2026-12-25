@@ -13,7 +13,7 @@ in
       ../../modules/nixos/gaming.nix
       ../../modules/nixos/bluetooth.nix
       ../../modules/nixos/de/kde-bigscreen.nix
-      ../../modules/nixos/aus-locale.nix
+      ../../modules/nixos/locale.nix
       ../../modules/nixos/grub.nix
     ];
 
