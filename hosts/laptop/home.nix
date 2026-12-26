@@ -24,6 +24,8 @@ in
       ../../modules/hardware/lock-on-battery.nix
       ../../modules/productivity/cli-gui-tools.nix
       ../../modules/productivity/remmina-westate.nix
+      ../../modules/creative/programming/ides/vs-code.nix
+      ../../modules/creative/programming/ides/strudel.nix
       ../../modules/fonts.nix
       ../../modules/wallpaper-selector.nix
       ../../modules/online-accounts/protondrive.nix
