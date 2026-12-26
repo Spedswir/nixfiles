@@ -20,6 +20,7 @@ in
       ../../modules/terminal/cli-tools/media-download.nix
       ../../modules/gaming/game-launchers.nix
       ../../modules/gaming/mod-managers.nix
+      ../../modules/gaming/games-folder.nix
       ../../modules/hardware/logitech.nix
       ../../modules/hardware/lock-on-battery.nix
       ../../modules/productivity/cli-gui-tools.nix
