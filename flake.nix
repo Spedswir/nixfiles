@@ -49,6 +49,7 @@
         # to <name>.hm-backup instead of failing the whole activation.
         { home-manager.backupFileExtension = "hm-backup"; }
         ./modules/nixos/hm-dbus-reload.nix
+        ./modules/nixos/nixpkgs-fixes.nix
         # Hosts can override this in their own configuration.nix
         { networking.hostName = nixpkgs.lib.mkDefault "${vars.username}-${host}"; }
       ] ++ extraModules;

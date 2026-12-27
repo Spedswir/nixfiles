@@ -53,9 +53,14 @@ let
     self = comfyuiPython;
     # torch-bin itself is overridden because torchvision-bin and torchaudio-bin depend on it by name.
     packageOverrides = pyFinal: pyPrev: {
-      torch-bin = pyPrev.torch-bin.override { cudaPackages = fixedCudaPackages; };
-      torchvision-bin = pyPrev.torchvision-bin.override { cudaPackages = fixedCudaPackages; };
-      torchaudio-bin = pyPrev.torchaudio-bin.override { cudaPackages = fixedCudaPackages; };
+      # dontCheckPythonMetadata: the wheels report versions like 2.15.0+cu132, which the
+      # metadata check rejects because the derivation version has no +cu132.
+      torch-bin = (pyPrev.torch-bin.override { cudaPackages = fixedCudaPackages; })
+        .overridePythonAttrs { dontCheckPythonMetadata = true; };
+      torchvision-bin = (pyPrev.torchvision-bin.override { cudaPackages = fixedCudaPackages; })
+        .overridePythonAttrs { dontCheckPythonMetadata = true; };
+      torchaudio-bin = (pyPrev.torchaudio-bin.override { cudaPackages = fixedCudaPackages; })
+        .overridePythonAttrs { dontCheckPythonMetadata = true; };
       torch = pyFinal.torch-bin;
       torchvision = pyFinal.torchvision-bin;
       torchaudio = pyFinal.torchaudio-bin;
